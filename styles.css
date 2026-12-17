@@ -1139,98 +1139,30 @@ h2 {
   flex-shrink: 0;
 }
 
-.sandbox-demo-btns {
+.video-badges {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.sandbox-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.88fr);
-  gap: 22px;
-  align-items: stretch;
-}
-
-.sandbox-canvas-col {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.resonance-canvas {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 9 / 5;
+.video-wrap {
   border-radius: 12px;
+  overflow: hidden;
   border: 1px solid var(--border-strong);
   background: #081224;
-  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 18px;
+}
+
+.res-video {
   display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #081224;
 }
 
-.sandbox-controls {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.dpad, .action-btns {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.sandbox-status {
-  font-size: 0.87rem;
-  color: var(--text-muted);
-  background: var(--surface-muted);
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  padding: 10px 14px;
-}
-
-.iou-bar-amber {
-  background: #f59e0b;
-}
-
-.notes-box {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 12px 14px;
-}
-
-.notes-head {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--text-soft);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  margin-bottom: 6px;
-}
-
-.notes-list {
-  margin: 0;
-  padding-left: 18px;
-  font-size: 0.84rem;
-  color: var(--text-muted);
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.notes-list li.note-fresh {
-  color: var(--text);
-  font-weight: 600;
-}
-
-.sandbox-tip {
-  margin: 0;
-  font-size: 0.83rem;
-  color: var(--text-soft);
+.video-guide {
+  margin-top: 4px;
 }
 
 /* Gallery */
@@ -1315,7 +1247,7 @@ h2 {
 
 /* Responsive */
 @media (max-width: 960px) {
-  .profile-grid, .compare-layout, .sandbox-layout { grid-template-columns: 1fr; }
+  .profile-grid, .compare-layout { grid-template-columns: 1fr; }
   .cap-grid, .highlights-grid, .directory-grid { grid-template-columns: 1fr; }
   .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gallery-thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
