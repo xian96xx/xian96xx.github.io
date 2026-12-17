@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Annotation Quality Evaluation — 案例详情 | xian96xx</title>
+  <meta name="description" content="Annotation Quality Evaluation 项目详情：本地 Qwen4 精修、YOLO11m 夜间全景质检、v12 下游 mAP 追回 92.9% 与交互式 Before/After 对比。" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body data-asset-prefix="../">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="breadcrumb-link" href="../index.html">← 返回 <strong>xian96xx</strong> 个人主页</a>
+      <nav class="nav-links" aria-label="案例页导航">
+        <a href="#interactive">交互对比</a>
+        <a href="#overview">实测总图</a>
+        <a href="#tradeoffs">产品取舍</a>
+        <a href="https://github.com/xian96xx/annotation-quality-evaluation" target="_blank" rel="noopener">GitHub 源码 ↗</a>
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="切换浅色/深色主题" title="切换主题">
+          <span class="theme-icon" aria-hidden="true">◐</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-meta">
+          <span class="pill-index">PROJECT 01 · CASE STUDY</span>
+          <span class="meta-sep">全本地运行 · 预注册实验 v1–v12</span>
+        </div>
+
+        <div class="featured-head">
+          <div>
+            <h1>Annotation Quality Evaluation</h1>
+            <p class="featured-desc">
+              单张 RTX 5060 Ti 16GB 上的零云端 API 目标框精修与质检系统：先用规则与无真值信号管住高风险框，再用<strong>单图原生 0–1000 本地 Qwen4-35B</strong>精修多域粗框，针对夜间全景失效场景接入<strong>零泄漏专训 YOLO11m</strong>初筛，并通过 <strong>v12 下游训练</strong>证明清洗脏标可直接带来检测器 mAP 大幅回升。
+            </p>
+            <div class="stack-row" aria-label="项目标签">
+              <span class="tag">Python / Pillow</span>
+              <span class="tag">Basalt Qwen4-35B</span>
+              <span class="tag">YOLO11</span>
+              <span class="tag">SAM 2.1 / SAM 3</span>
+              <span class="tag">X-AnyLabeling</span>
+              <span class="tag">Pre-registered Eval</span>
+            </div>
+          </div>
+          <div class="featured-links">
+            <a class="btn btn-primary" href="https://github.com/xian96xx/annotation-quality-evaluation" target="_blank" rel="noopener">源码仓库 ↗</a>
+            <a class="btn btn-outline" href="https://github.com/xian96xx/annotation-quality-evaluation/blob/main/v12_downstream_eval/REPORT.md" target="_blank" rel="noopener">v12 下游报告 ↗</a>
+            <a class="btn btn-outline" href="https://github.com/xian96xx/annotation-quality-evaluation/blob/main/v5_prod_pipeline/README.md" target="_blank" rel="noopener">v5 主流水线 ↗</a>
+          </div>
+        </div>
+
+        <!-- 4 KPI Cards -->
+        <div class="kpi-grid">
+          <article class="kpi-card kpi-highlight">
+            <div class="kpi-label">v8 本地精修均值 IoU</div>
+            <div class="kpi-value">0.8794</div>
+            <div class="kpi-sub">Qwen4 原生 0–1000 + T=0.80 护栏<br>较 Claude R1 <strong>+0.0234</strong>（1.12 s/框）</div>
+          </article>
+          <article class="kpi-card kpi-highlight">
+            <div class="kpi-label">v12 下游 mAP50-95 追回</div>
+            <div class="kpi-value">92.9%</div>
+            <div class="kpi-sub">清洗 1,000 脏标后 YOLO11s<br><code>0.5218 → 0.6875</code>（上限 0.7001）</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-label">v11 夜间全景质检</div>
+            <div class="kpi-value">87.5%</div>
+            <div class="kpi-sub">零泄漏专训 448×448 YOLO11m<br>误报 <strong>0.0% (0/12)</strong> · <strong>12.4 ms/帧</strong></div>
+          </article>
+          <article class="kpi-card kpi-warn">
+            <div class="kpi-label">v10 拥挤自动放行边界</div>
+            <div class="kpi-value">FAIL</div>
+            <div class="kpi-sub">无框核对 D3b：常规 4.4%，拥挤 9.1%<br>划出安全边界：拥挤同类<strong>转人工</strong></div>
+          </article>
+        </div>
+
+        <!-- Interactive Before / After Slider -->
+        <div id="interactive" class="panel compare-panel">
+          <div class="panel-header">
+            <div>
+              <h2>交互式修框效果对比（Before / After）</h2>
+              <p class="panel-sub">真实 DUT Anti-UAV 公开样本 · 由 <code>v5 --protocol qwen_native</code> 自动精修导出（左右拖动滑块对比）</p>
+            </div>
+            <div class="tab-group" role="tablist" aria-label="缺陷类型切换">
+              <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-slug="loose">过宽框 Loose</button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-slug="clipped">截断漏包 Clipped</button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-slug="drift">漂移偏位 Drift</button>
+            </div>
+          </div>
+
+          <div class="compare-layout">
+            <div class="compare-stage-wrap">
+              <div id="compareStage" class="compare-stage" style="--pos: 50%;" tabindex="0" aria-label="修前与修后边界框对比滑块，可使用左右方向键调整">
+                <img id="imgAfter" class="stage-img stage-after" src="../assets/aqe-loose-after.jpg" alt="Qwen4 精修后绿框结果" draggable="false" />
+                <img id="imgBefore" class="stage-img stage-before" src="../assets/aqe-loose-before.jpg" alt="精修前脏标注红框" draggable="false" />
+                <div class="stage-divider" aria-hidden="true">
+                  <div class="stage-handle">⇄</div>
+                </div>
+              </div>
+              <div class="stage-hint">提示：按住中间圆形手柄左右拖动，或使用方向键 <code>←</code> / <code>→</code></div>
+            </div>
+
+            <div class="compare-meta">
+              <div class="meta-card">
+                <div class="meta-title" id="caseTitle">过宽框（Loose Box）</div>
+                <div class="meta-id">样本：<code id="caseImageId">train_00872</code>（Apache-2.0）</div>
+
+                <div class="iou-meter">
+                  <div class="iou-row">
+                    <span>修前 Dirty Box IoU</span>
+                    <strong class="text-red" id="caseBefore">0.407</strong>
+                  </div>
+                  <div class="iou-bar-track"><div class="iou-bar iou-bar-before" id="barBefore" style="width: 40.7%;"></div></div>
+
+                  <div class="iou-row">
+                    <span>修后 Qwen4 Native IoU</span>
+                    <strong class="text-green" id="caseAfter">0.961</strong>
+                  </div>
+                  <div class="iou-bar-track"><div class="iou-bar iou-bar-after" id="barAfter" style="width: 96.1%;"></div></div>
+                </div>
+
+                <div class="delta-badge">
+                  单框 IoU 净提升 <strong id="caseDelta">+0.554</strong>
+                </div>
+
+                <ul class="meta-notes">
+                  <li><strong>坐标系修复</strong>：弃用左右双栏 0–100 标尺，切至单图原生 <code>0–1000</code> 消除 X 轴偏置。</li>
+                  <li><strong>防改坏护栏</strong>：若原框与模型框 <code>IoU ≥ 0.80</code> 自动保留原框，好框留存率显著提升。</li>
+                  <li><strong>统一输入输出</strong>：兼容 X-AnyLabeling JSON 与本地审核台 <code>:8768</code>，原图全程只读。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Overview Chart -->
+        <div id="overview" class="panel chart-panel">
+          <div class="panel-header">
+            <div>
+              <h2>全本地双引擎核心实测对比</h2>
+              <p class="panel-sub">涵盖 v8 跨协议修框、v11 夜间全景检测与 v12 下游模型 mAP 验证（点击图片可放大查看）</p>
+            </div>
+            <button id="zoomBtn" class="btn btn-outline btn-sm" type="button">放大图表 ⤢</button>
+          </div>
+
+          <figure class="chart-figure">
+            <img id="overviewChart" src="../assets/aqe-results-overview.png" alt="v8 本地精修、v11 夜间全景质检与 v12 下游 YOLO11s 实测总览图" />
+          </figure>
+        </div>
+
+        <!-- AI Product Decisions & Tradeoffs -->
+        <div id="tradeoffs" class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>产品决策与取舍复盘</h2>
+              <p class="panel-sub">站在 AI 产品视角，最关键的 3 个决策不是“调某个参数”，而是识别失效原因并设计合理的工作流</p>
+            </div>
+          </div>
+          <div class="highlights-grid">
+            <div class="highlight-item">
+              <h4>1. 换协议，不盲目堆更大模型</h4>
+              <p>v8 中 35B 本地模型在双栏 0–100 标尺下只有 0.455 IoU；诊断出是左右拼图引发坐标错位，改为单图原生 <code>0–1000</code> + 关思考后，直接升至 <strong>0.8794</strong> 且提速 6×。</p>
+            </div>
+            <div class="highlight-item">
+              <h4>2. 用数据划定人机协同安全边界</h4>
+              <p>经过 v10 四轮（含无框交叉核对 D3b）验证，常规图坏框率可压到 <strong>4.4%</strong>，但 84% 拥挤场景仍达 9.1%。产品策略明确把拥挤同类送人工，只让机器放行高把握样本。</p>
+            </div>
+            <div class="highlight-item">
+              <h4>3. 通用 VLM × 专训小模型双引擎</h4>
+              <p>面对夜间全景微弱目标，<code>SAM 3</code> 96.9% 漏检；不硬靠昂贵大模型死磕，而是用专训 <code>YOLO11m</code> 做 12.4 ms 零误报初筛，VLM 留给需要语义理解的精修。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="back-row">
+          <a class="btn btn-ghost" href="../index.html">← 返回 xian96xx 个人主页</a>
+          <a class="btn btn-outline" href="https://github.com/xian96xx/annotation-quality-evaluation" target="_blank" rel="noopener">查看完整 GitHub 仓库与 v1–v12 报告 ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>xian96xx</strong> · <a href="../index.html">个人主页</a> · <a href="https://github.com/xian96xx" target="_blank" rel="noopener">github.com/xian96xx</a>
+      </div>
+      <div class="footer-note">
+        示例图源自公开数据集 DUT Anti-UAV（Apache-2.0 衍生裁剪图），不含任何私有或公司数据。
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="图表放大预览">
+    <button id="lightboxClose" class="lightbox-close" type="button" aria-label="关闭放大预览">✕</button>
+    <img src="../assets/aqe-results-overview.png" alt="全本地双引擎核心实测结果大图" />
+  </div>
+
+  <script src="../app.js"></script>
+</body>
+</html>
