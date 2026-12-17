@@ -1,0 +1,35 @@
+[
+  {
+    "slug": "loose",
+    "defect": "loose_box",
+    "title": "过宽框（Loose Box）",
+    "image_id": "train_00872",
+    "iou_before": 0.407,
+    "iou_after": 0.961,
+    "delta_iou": 0.554,
+    "before_img": "assets/aqe-loose-before.jpg",
+    "after_img": "assets/aqe-loose-after.jpg"
+  },
+  {
+    "slug": "clipped",
+    "defect": "clipped_edge",
+    "title": "截断漏包（Clipped Edge）",
+    "image_id": "train_00839",
+    "iou_before": 0.582,
+    "iou_after": 0.989,
+    "delta_iou": 0.407,
+    "before_img": "assets/aqe-clipped-before.jpg",
+    "after_img": "assets/aqe-clipped-after.jpg"
+  },
+  {
+    "slug": "drift",
+    "defect": "offset_drift",
+    "title": "漂移偏位（Offset Drift）",
+    "image_id": "train_00426",
+    "iou_before": 0.429,
+    "iou_after": 0.943,
+    "delta_iou": 0.514,
+    "before_img": "assets/aqe-drift-before.jpg",
+    "after_img": "assets/aqe-drift-after.jpg"
+  }
+]
