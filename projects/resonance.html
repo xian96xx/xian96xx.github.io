@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>《共鸣域》（Resonance）— 案例详情 | xian96xx</title>
+  <meta name="description" content="《共鸣域》（Resonance）AI 交互产品案例：城市学习玩家习惯并生成「假你」预测，玩家通过诱导与反制穿门，含可交互机制沙盒与 TapTap 实机画面。" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body data-asset-prefix="../">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="breadcrumb-link" href="../index.html">← 返回 <strong>xian96xx</strong> 个人主页</a>
+      <nav class="nav-links" aria-label="共鸣域页面导航">
+        <a href="#sandbox">机制沙盒</a>
+        <a href="#gallery">实机画面</a>
+        <a href="#retrospective">策划与验收</a>
+        <a href="https://www.taptap.cn/app/964660" target="_blank" rel="noopener">TapTap 试玩 ↗</a>
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="切换浅色/深色主题" title="切换主题">
+          <span class="theme-icon" aria-hidden="true">◐</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-meta">
+          <span class="pill-index">PROJECT 02 · INTERACTIVE AI MECHANISM</span>
+          <span class="meta-sep">交互 AI 产品策划 · 32 轮迭代 · 测试验收</span>
+        </div>
+
+        <div class="featured-head">
+          <div class="res-head-wrap">
+            <img class="res-icon" src="../assets/resonance-icon.jpg" alt="共鸣域图标" />
+            <div>
+              <h1>《共鸣域》（Resonance）</h1>
+              <p class="featured-desc">
+                三个夜晚，一座在学你的城——围绕“<strong>城市学习玩家习惯 → 形成预测 → 玩家诱导反制</strong>”设计的 2D 潜行解谜产品原型。融合视线遮挡、声音事件与历史行为，在场景中生成琥珀色的「<strong>假你</strong>」剪影并驱动探照灯、街门与路桥联动围捕。
+              </p>
+              <div class="stack-row" aria-label="项目标签">
+                <span class="tag">交互 AI 策划</span>
+                <span class="tag">习惯学习 / 状态推断</span>
+                <span class="tag">可感知 AI 反馈</span>
+                <span class="tag">无头 Bot 回归验收</span>
+                <span class="tag">PC &amp; 触屏双端适配</span>
+              </div>
+            </div>
+          </div>
+          <div class="featured-links">
+            <a class="btn btn-primary" href="https://www.taptap.cn/app/964660" target="_blank" rel="noopener">前往 TapTap 试玩 / 看实机视频 ↗</a>
+            <a class="btn btn-outline" href="#sandbox">直接体验下方机制沙盒 ↓</a>
+          </div>
+        </div>
+
+        <!-- 4 KPI Cards -->
+        <div class="kpi-grid">
+          <article class="kpi-card kpi-highlight">
+            <div class="kpi-label">AI 辅助开发迭代</div>
+            <div class="kpi-value">32 轮</div>
+            <div class="kpi-sub">从机制原型打磨到新手引导<br>PC / 手机触屏适配与 JSON 存档恢复</div>
+          </article>
+          <article class="kpi-card kpi-highlight">
+            <div class="kpi-label">完整战役与多路线</div>
+            <div class="kpi-value">3 夜</div>
+            <div class="kpi-sub">它在看 · 它要抓你 · 静默<br>交付 <code>high / alt / human</code> 路线与结局</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-label">无头 Bot 防乱按回归</div>
+            <div class="kpi-value">6 组</div>
+            <div class="kpi-sub">持续右跑 / 随机输入（120–135 秒）<br><strong>均未通过首间</strong>，证明无法靠盲按过关</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-label">公开试玩发布</div>
+            <div class="kpi-value">TapTap</div>
+            <div class="kpi-sub">已上线可玩原型与实机宣传视频<br><a class="text-link" href="https://www.taptap.cn/app/964660" target="_blank" rel="noopener">taptap.cn/app/964660 ↗</a></div>
+          </article>
+        </div>
+
+        <!-- Interactive Mechanic Sandbox -->
+        <div id="sandbox" class="panel sandbox-panel">
+          <div class="panel-header">
+            <div>
+              <h2>可交互机制沙盒：「这座城在学你」</h2>
+              <p class="panel-sub">网页端 2D 概念沙盒（演示核心的习惯学习、琥珀「假你」预测与声响诱导反制；完整物理跳跃与三夜剧情请见 TapTap 实机版）</p>
+            </div>
+            <div class="sandbox-demo-btns">
+              <button id="btnBotFail" class="btn btn-outline btn-sm" type="button">▶ 演示：Bot 无脑右冲（被拦）</button>
+              <button id="btnBotWin" class="btn btn-primary btn-sm" type="button">▶ 演示：声响诱导反制（通关）</button>
+            </div>
+          </div>
+
+          <div class="sandbox-layout">
+            <div class="sandbox-canvas-col">
+              <canvas id="resonanceCanvas" class="resonance-canvas" width="648" height="360" aria-label="共鸣域核心潜行与习惯预测机制交互沙盒"></canvas>
+              <div class="sandbox-controls">
+                <div class="dpad">
+                  <button id="btnMoveLeft" class="btn btn-outline btn-sm" type="button">← 左</button>
+                  <button id="btnMoveUp" class="btn btn-outline btn-sm" type="button">↑ 上</button>
+                  <button id="btnMoveDown" class="btn btn-outline btn-sm" type="button">↓ 下</button>
+                  <button id="btnMoveRight" class="btn btn-outline btn-sm" type="button">→ 右</button>
+                </div>
+                <div class="action-btns">
+                  <button id="btnDecoy" class="btn btn-primary btn-sm" type="button">🔊 在雨棚制造声响（放假习惯）</button>
+                  <button id="btnReset" class="btn btn-ghost btn-sm" type="button">重置本局</button>
+                </div>
+              </div>
+              <div id="sbStatus" class="sandbox-status">准备就绪：尝试直接向右闯，或造一个假习惯把探照灯引去雨棚。</div>
+            </div>
+
+            <aside class="sandbox-sidebar">
+              <div class="meta-card">
+                <div class="meta-title">城的推断引擎（实时状态）</div>
+                <div class="meta-id">已行动 <strong id="sbSteps">0</strong> 步 · 被抓记档 <strong id="sbCatches">0</strong> 次</div>
+
+                <div class="iou-meter">
+                  <div class="iou-row">
+                    <span>推断偏好：雨棚躲藏（引开街门）</span>
+                    <strong class="text-green" id="probStreet">50%</strong>
+                  </div>
+                  <div class="iou-bar-track"><div class="iou-bar iou-bar-after" id="barStreet" style="width: 50%;"></div></div>
+
+                  <div class="iou-row">
+                    <span>推断偏好：下路直冲街门（会锁门）</span>
+                    <strong class="text-red" id="probGate">33%</strong>
+                  </div>
+                  <div class="iou-bar-track"><div class="iou-bar iou-bar-before" id="barGate" style="width: 33%;"></div></div>
+
+                  <div class="iou-row">
+                    <span>推断偏好：上方高台天桥</span>
+                    <strong id="probUpper">17%</strong>
+                  </div>
+                  <div class="iou-bar-track"><div class="iou-bar iou-bar-amber" id="barUpper" style="width: 17%;"></div></div>
+                </div>
+
+                <div class="notes-box">
+                  <div class="notes-head">城的笔记（动态更新）</div>
+                  <ul id="sbNotes" class="notes-list"></ul>
+                </div>
+
+                <p class="sandbox-tip">
+                  <strong>设计亮点</strong>：不把 AI 预测藏在后台数值里，而是具象成可见的<strong>琥珀色「假你」+ 笔记文字</strong>，让玩家理解城市为什么锁门，并能反过来用行为欺骗它。
+                </p>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Real TapTap Gameplay Screenshots -->
+        <div id="gallery" class="panel gallery-panel">
+          <div class="panel-header">
+            <div>
+              <h2>TapTap 实机画面与核心设计展示</h2>
+              <p class="panel-sub">截取自已发布的 TapTap 公开版本（点击主图可放大预览）</p>
+            </div>
+            <button id="galleryZoomBtn" class="btn btn-outline btn-sm" type="button">放大实机画面 ⤢</button>
+          </div>
+
+          <figure id="galleryStage" class="gallery-stage">
+            <img id="galleryMainImg" src="../assets/resonance-shot-1.jpg" alt="共鸣域主界面实机截图" />
+          </figure>
+
+          <div class="gallery-caption">
+            <span id="galleryBadge" class="pill-index">标题主界面</span>
+            <h3 id="galleryTitle">三个夜晚，一座在追「琥珀色假你」的城</h3>
+            <p id="galleryDesc">“每盏灯只记得你一个习惯；合在一起，它推出了你。”</p>
+          </div>
+
+          <div class="gallery-thumbs" role="group" aria-label="实机截图缩略图选择">
+            <button class="gallery-thumb active" type="button" aria-pressed="true">
+              <img src="../assets/resonance-shot-1.jpg" alt="标题主界面缩略图" />
+              <span>1. 标题与「假你」概念</span>
+            </button>
+            <button class="gallery-thumb" type="button" aria-pressed="false">
+              <img src="../assets/resonance-shot-2.jpg" alt="第一夜视线引导缩略图" />
+              <span>2. 第一夜 · 视线记录</span>
+            </button>
+            <button class="gallery-thumb" type="button" aria-pressed="false">
+              <img src="../assets/resonance-shot-3.jpg" alt="城的笔记与反制穿门缩略图" />
+              <span>3. 笔记与诱导穿门</span>
+            </button>
+            <button class="gallery-thumb" type="button" aria-pressed="false">
+              <img src="../assets/resonance-shot-4.jpg" alt="被抓回退记录习惯缩略图" />
+              <span>4. 捕获记档回退</span>
+            </button>
+            <button class="gallery-thumb" type="button" aria-pressed="false">
+              <img src="../assets/resonance-shot-5.jpg" alt="第三夜静默结局氛围缩略图" />
+              <span>5. 第三夜 · 静默</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- AI Product & QA Retrospective -->
+        <div id="retrospective" class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>AI 产品策划与测试验收复盘</h2>
+              <p class="panel-sub">虽然是早期独立原型，但完整实践了“把不可见推断做成可交互产品体验”与“自动化回归验收”</p>
+            </div>
+          </div>
+          <div class="highlights-grid">
+            <div class="highlight-item">
+              <h4>1. 让 AI 推断“可见、可预测、可反制”</h4>
+              <p>很多游戏/产品里的自适应 AI 让用户觉得在作弊。本项目通过“琥珀色假你剪影 + 左上角城的笔记 + 灯/门联动台词”把推理过程显式化，把黑盒挫败感变成解谜乐趣。</p>
+            </div>
+            <div class="highlight-item">
+              <h4>2. 32 轮体验打磨与全端落地</h4>
+              <p>结合 AI 辅助编程推进 32 轮小步迭代：补齐三夜多路线、新手引导与结局演出，并完成 PC 键鼠与手机触屏双端适配及 JSON 存档恢复，最终发布至 TapTap 接受真实玩家试玩。</p>
+            </div>
+            <div class="highlight-item">
+              <h4>3. 无头 Bot 通关与防乱按测试</h4>
+              <p>不仅人工试玩，还设计了无头 Bot 自动化回归：<code>high / alt / human</code> 路线可稳定通关回放，同时 6 组持续右跑与随机输入（120–135 秒）均被拦截在首间，量化验证了规则有效。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="back-row">
+          <a class="btn btn-ghost" href="../index.html">← 返回 xian96xx 个人主页</a>
+          <a class="btn btn-outline" href="https://www.taptap.cn/app/964660" target="_blank" rel="noopener">前往 TapTap 页面试玩与查看实机视频 ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>xian96xx</strong> · <a href="../index.html">个人主页</a> · <a href="https://github.com/xian96xx" target="_blank" rel="noopener">github.com/xian96xx</a>
+      </div>
+      <div class="footer-note">
+        实机画面来自 TapTap 公开页面（app/964660），沙盒为网页端核心机制演示。
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="实机画面放大预览">
+    <button id="lightboxClose" class="lightbox-close" type="button" aria-label="关闭放大预览">✕</button>
+    <img id="lightboxImg" src="../assets/resonance-shot-1.jpg" alt="共鸣域实机画面大图" />
+  </div>
+
+  <script src="../app.js"></script>
+  <script src="resonance-demo.js"></script>
+</body>
+</html>

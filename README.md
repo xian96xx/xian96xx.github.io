@@ -4,12 +4,13 @@
 
 ## 页面结构
 
-- [`index.html`](index.html)：个人主页（AI 产品方向简介、个人名片卡、能力与方法论、作品集目录 1 个主打项目 + 2 个预留展位、联系区）。
+- [`index.html`](index.html)：个人主页（AI 产品方向简介、个人名片卡、能力与方法论、作品集目录 2 个已上线代表作 + 1 个预留展位、联系区）。
 - [`projects/aqe.html`](projects/aqe.html)：`01 · Annotation Quality Evaluation` 独立案例详情页（关键指标、交互式 Before/After 修框对比滑块、实测总图灯箱、AI 产品决策复盘）。
+- [`projects/resonance.html`](projects/resonance.html) & [`projects/resonance-demo.js`](projects/resonance-demo.js)：`02 · 《共鸣域》（Resonance）` 独立案例页（网页端核心习惯预测/「假你」诱导交互沙盒、Bot 回放演示、5 张 TapTap 实机画面画廊）。
 - [`styles.css`](styles.css) & [`app.js`](app.js)：零构建依赖静态资源，支持浅色/深色主题与键盘无障碍操作。
-- [`assets/`](assets/)：公开数据集 DUT Anti-UAV 衍生对比图与仓库核心实测总图。
+- [`assets/`](assets/)：公开数据集 DUT Anti-UAV 衍生对比图、AQE 核心实测总图，以及《共鸣域》TapTap 公开截图。
 
 ## 常见维护
 
 1. **公开邮箱**：在 [`app.js`](app.js) 顶部将 `PUBLIC_EMAIL = ""` 改为你的公开邮箱字符串，提交推送后首页联系区会自动显示可点击邮件链接与一键复制按钮。
-2. **添加作品 02 / 03**：在 `projects/` 下新增对应详情页，并将 [`index.html`](index.html) 中 `#projects` 对应的 `.dir-placeholder` 卡片替换为新项目卡片后推送 `main` 即可。
+2. **添加作品 03**：在 `projects/` 下新增对应详情页，并将 [`index.html`](index.html) 中 `#projects` 的 `.dir-placeholder` 卡片替换为新项目卡片后推送 `main` 即可。
