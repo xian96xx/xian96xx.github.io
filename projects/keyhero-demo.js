@@ -75,5 +75,55 @@
   if (galleryStage) galleryStage.addEventListener("click", openGalleryLightbox);
   if (galleryZoomBtn) galleryZoomBtn.addEventListener("click", openGalleryLightbox);
 
+  const VIDEOS = {
+    trailer: {
+      src: "../assets/keyhero-trailer.mp4",
+      poster: "../assets/keyhero-banner.jpg",
+      heading: "官方宣传片（TapTap 上线版本）",
+      sub: "展示“潜伏/远征双模式、敲键攒劲放招、五人活宝三阶段整活与多地貌陪伴”的完整宣传效果",
+      res: "1080p · 60 fps",
+      dur: "00:38 官方宣传片",
+    },
+    gameplay: {
+      src: "../assets/keyhero-gameplay.mp4",
+      poster: "../assets/keyhero-shot-1.jpg",
+      heading: "实机画面演示",
+      sub: "原汁原味的 Windows 任务栏桌面实机录屏，直观呈现小队战斗节奏与角色动态",
+      res: "720p · 24 fps",
+      dur: "00:15 实机画面",
+    },
+  };
+
+  const videoEl = document.getElementById("khVideo");
+  const videoSource = document.getElementById("khVideoSource");
+  const videoHeading = document.getElementById("khVideoHeading");
+  const videoSub = document.getElementById("khVideoSub");
+  const badgeRes = document.getElementById("khBadgeRes");
+  const badgeDur = document.getElementById("khBadgeDur");
+  const videoTabs = Array.from(document.querySelectorAll("[data-video-key]"));
+
+  function selectVideo(key) {
+    const item = VIDEOS[key] || VIDEOS.trailer;
+    videoTabs.forEach((btn) => {
+      const on = btn.dataset.videoKey === key;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    if (videoHeading) videoHeading.textContent = item.heading;
+    if (videoSub) videoSub.textContent = item.sub;
+    if (badgeRes) badgeRes.textContent = item.res;
+    if (badgeDur) badgeDur.textContent = item.dur;
+    if (videoEl && videoSource) {
+      videoEl.pause();
+      videoEl.poster = item.poster;
+      videoSource.src = item.src;
+      videoEl.load();
+    }
+  }
+
+  videoTabs.forEach((btn) => {
+    btn.addEventListener("click", () => selectVideo(btn.dataset.videoKey));
+  });
+
   selectShot(0);
 })();

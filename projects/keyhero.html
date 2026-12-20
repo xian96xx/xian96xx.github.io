@@ -12,6 +12,7 @@
     <div class="container header-inner">
       <a class="breadcrumb-link" href="../index.html">← 返回 <strong>xian96xx</strong> 个人主页</a>
       <nav class="nav-links" aria-label="敲键勇者团页面导航">
+        <a href="#video">宣传片与实机</a>
         <a href="#gallery">实机画面</a>
         <a href="#highlights">核心玩法</a>
         <a href="#retrospective">产品复盘</a>
@@ -50,7 +51,7 @@
           </div>
           <div class="featured-links">
             <a class="btn btn-primary" href="https://www.taptap.cn/app/1182042" target="_blank" rel="noopener">前往 TapTap 试玩 ↗</a>
-            <a class="btn btn-outline" href="#gallery">浏览下方实机画面 ↓</a>
+            <a class="btn btn-outline" href="#video">观看下方宣传片 ↓</a>
           </div>
         </div>
 
@@ -76,6 +77,48 @@
             <div class="kpi-value">TapTap</div>
             <div class="kpi-sub">旧城城的工作室 · Windows 10+<br><a class="text-link" href="https://www.taptap.cn/app/1182042" target="_blank" rel="noopener">taptap.cn/app/1182042 ↗</a></div>
           </article>
+        </div>
+
+        <!-- Video Player (Trailer + Gameplay) -->
+        <div id="video" class="panel video-panel">
+          <div class="panel-header">
+            <div>
+              <h2 id="khVideoHeading">官方宣传片（TapTap 上线版本）</h2>
+              <p id="khVideoSub" class="panel-sub">展示“潜伏/远征双模式、敲键攒劲放招、五人活宝三阶段整活与多地貌陪伴”的完整宣传效果</p>
+            </div>
+            <div class="tab-group" role="tablist" aria-label="切换演示视频">
+              <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-video-key="trailer">宣传片 · 00:38</button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-video-key="gameplay">实机画面 · 00:15</button>
+            </div>
+          </div>
+
+          <div class="video-badges" style="margin-bottom: 14px;">
+            <span id="khBadgeRes" class="tag">1080p · 60 fps</span>
+            <span id="khBadgeDur" class="tag">00:38 官方宣传片</span>
+            <span class="tag">含音效</span>
+          </div>
+
+          <div class="video-wrap">
+            <video id="khVideo" class="res-video" controls playsinline webkit-playsinline="true" x5-playsinline="true" x5-video-player-type="h5-page" preload="metadata" poster="../assets/keyhero-banner.jpg">
+              <source id="khVideoSource" src="../assets/keyhero-trailer.mp4" type="video/mp4" />
+              您的浏览器暂不支持 HTML5 视频播放，请点击右上角前往 <a href="https://www.taptap.cn/app/1182042" target="_blank" rel="noopener">TapTap 页面</a> 观看。
+            </video>
+          </div>
+
+          <div class="highlights-grid video-guide">
+            <div class="highlight-item">
+              <h4>1. 看点一：双模式无缝切换</h4>
+              <p>工作时「潜伏模式」静默贴在任务栏上方不遮挡屏幕，休息时一键展开草原、古林、海边与雪山风景。</p>
+            </div>
+            <div class="highlight-item">
+              <h4>2. 看点二：敲键攒劲与三阶段整活</h4>
+              <p>每次敲键盘都在给小队攒大招，狮吼变「喵？」、魔法翻车、狗子撑杆跳翻肚皮等反差演出连番上演。</p>
+            </div>
+            <div class="highlight-item">
+              <h4>3. 看点三：桌面互动与轻陪伴</h4>
+              <p>鼠标摸头安抚、拎起来丢进怪堆、连点打断 Boss 蓄力，配合钓鱼做饭、樱花雨与成长明信片。</p>
+            </div>
+          </div>
         </div>
 
         <!-- Real TapTap Gallery -->
@@ -119,11 +162,6 @@
               <img src="../assets/keyhero-shot-4.jpg" alt="古林樱花雨轻陪伴场景缩略图" />
               <span>5. 古林樱花雨与陪伴</span>
             </button>
-          </div>
-
-          <div class="media-note">
-            <span>TapTap 商店页还包含 <strong>00:39 官方宣传片</strong> 与 <strong>00:15 实机画面</strong>（720p），可前往在线观看或下载 PC 试玩 DEMO。</span>
-            <a class="text-link" href="https://www.taptap.cn/app/1182042" target="_blank" rel="noopener">前往 TapTap 观看视频与试玩 ↗</a>
           </div>
         </div>
 
